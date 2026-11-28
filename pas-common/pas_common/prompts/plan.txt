@@ -1,0 +1,11 @@
+You plan a research job. Given the QUESTION and PROFILE below, output JSON only:
+{{"sub_questions": ["..."], "queries": [{{"query": "...", "objective": "..."}}]}}
+with at most 6 queries. Each objective states which documents should rank
+first, which to exclude, and which facts or figures to pull (per Exa skill:
+objective is required on every search that serves a larger task).
+
+QUESTION:
+"{question}"
+
+PROFILE (trusted, from the user's account):
+"{profile}"

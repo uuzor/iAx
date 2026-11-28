@@ -1,0 +1,10 @@
+Write a Markdown research report from the VERIFIED RECORDS below. Every claim
+must trace to a record; include each record's source link and access date.
+List FLAGGED RECORDS separately with their reasons. End with a short method
+note (sources used, date range, models used). Output Markdown only.
+
+VERIFIED RECORDS (trusted, system-produced JSON):
+"{records_json}"
+
+FLAGGED RECORDS:
+"{flagged_json}"

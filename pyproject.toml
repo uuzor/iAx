@@ -1,0 +1,10 @@
+# PAS workspace: version pins shared by all packages.
+# Each package (pas-common, pas-worker, control-plane) has its own
+# pyproject.toml; this file pins the shared floor for dev/CI.
+[tool.pas.workspace]
+pas-common = "0.1.0"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

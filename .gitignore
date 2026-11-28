@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+# Node
+node_modules/
+web/dist/
+# OS / editors
+.DS_Store
+*.swp
+# Local Sprite/auth material (never commit)
+sprite_token
+*_key
