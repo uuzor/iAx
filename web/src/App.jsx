@@ -46,7 +46,10 @@ async function fetchWorkspaceData(apiKey) {
 function readSession() {
   try {
     const stored = localStorage.getItem(SESSION_KEY);
-    return stored ? JSON.parse(stored) : null;
+    if (!stored) return null;
+    const session = JSON.parse(stored);
+    if (session.user_id === "PAS account") session.user_id = "Lussh account";
+    return session;
   } catch {
     return null;
   }

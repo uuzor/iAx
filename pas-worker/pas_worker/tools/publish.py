@@ -106,7 +106,7 @@ async def write_report(rt: Runtime, args: dict) -> dict:
         flagged_json=json.dumps(flagged, default=str),
     )
     result = await rt.clients.chat(
-        [{"role": "user", "content": prompt}], max_tokens=6000
+        [{"role": "user", "content": prompt}], max_tokens=3500
     )
     if rt.usage is not None:
         rt.usage.add_chat(result.model, result.prompt_tokens, result.completion_tokens)

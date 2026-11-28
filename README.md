@@ -1,11 +1,11 @@
-# PAS — Personal Agent Society
+# Lussh
 
-Chat-first agent platform. Built for **Fly.io Hacksgiving 2026** on **Sprites**.
+A personal AI workspace for chat and delegated work. Built for **Fly.io Hacksgiving 2026** on **Sprites**.
 
 Chat normally: your agent answers directly, searches the live web when
 needed, and spins up background research runs that produce verified,
 sourced PDF reports. Create custom bots with their own instructions,
-personalities, and tool allowlists — like custom Groks.
+personalities, and tool allowlists for focused work.
 
 ## Layout
 

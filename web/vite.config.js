@@ -9,7 +9,7 @@ export default defineConfig({
   server: {
     proxy: {
       '^/(users|jobs|usage|health|chats|bots)(/|$)': {
-        target: process.env.PAS_API_TARGET || 'http://127.0.0.1:8000',
+        target: process.env.LUSSH_API_TARGET || process.env.PAS_API_TARGET || 'http://127.0.0.1:8000',
         changeOrigin: true,
       },
     },

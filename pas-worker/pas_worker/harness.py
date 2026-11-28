@@ -27,7 +27,7 @@ OPENROUTER_DEFAULT = "google/gemma-4-26b-a4b-it:free"
 
 def gateway_model(model_id: str, provider: str, conn_id: str) -> OpenAIChatCompletionsModel:
     client = AsyncOpenAI(
-        base_url=connector_url(provider, conn_id), api_key="sprites-gateway", timeout=120.0
+        base_url=connector_url(provider, conn_id), api_key="sprites-gateway", timeout=300.0
     )
     return OpenAIChatCompletionsModel(model=model_id, openai_client=client)
 

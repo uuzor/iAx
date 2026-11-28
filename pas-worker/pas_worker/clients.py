@@ -124,11 +124,14 @@ class GatewayClients:
         if self._owned:
             await self._client.aclose()
 
-    async def _post(self, url: str, payload: dict) -> dict:
+    async def _post(self, url: str, payload: dict, timeout: float | None = None) -> dict:
         last: GatewayError | None = None
         for attempt in range(self.limits.gateway_retries + 1):
             try:
-                r = await self._client.post(url, json=payload)
+                if timeout is not None:
+                    r = await self._client.post(url, json=payload, timeout=timeout)
+                else:
+                    r = await self._client.post(url, json=payload)
                 if r.status_code < 400:
                     return r.json()  # type: ignore[no-any-return]
                 err = GatewayError(f"{r.status_code}: {r.text[:200]}", r.status_code)
@@ -143,7 +146,7 @@ class GatewayClients:
                 last = GatewayError(str(exc)[:200], None)
             base = 8.0 if last and last.status == 429 else 1.0
             delay = base * (2**attempt) + random.uniform(0, 0.5)
-            log.warning("gateway retry %d after %.1fs: %s", attempt, delay, last)
+            log.warning("gateway retry %d after %.1fs: %r", attempt, delay, last)
             await asyncio.sleep(delay)
         status = last.status if last else None
         raise GatewayError(f"gateway gave up on {url}: {last}", status)
@@ -167,7 +170,8 @@ class GatewayClients:
             if json_mode:
                 payload["response_format"] = {"type": "json_object"}
             try:
-                data = await self._post(url, payload)
+                # Long generations need room: ~25 tok/s floor + 60s base.
+                data = await self._post(url, payload, timeout=60.0 + max_tokens / 25.0)
                 used = data.get("usage", {}) or {}
                 msg = data["choices"][0]["message"]
                 # Reasoning models may leave content null; their thinking
